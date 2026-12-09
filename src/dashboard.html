@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业贷款月末复核的两种排序 | SBA 7(a)</title>
+<style>
+:root{--ink:#252723;--muted:#646760;--rule:#d7d6cd;--red:#983d27;--blue:#546b7c;--paper:#fdfcf8;--warm:#f4ece4;--serif:"Noto Serif SC","Source Han Serif SC","Times New Roman","Songti SC",SimSun,serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:15px/1.75 Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:lining-nums tabular-nums;margin:0}
+.wrap{max-width:1180px;width:90%;margin:0 auto}p,h1,h2,h3,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:750;line-height:1.45}
+h1{font-size:clamp(27px,3vw,39px);margin:22px 0 5px;letter-spacing:.02em}h2{font-size:23px;margin:0 0 12px}h3{font-size:18px;margin-bottom:11px}
+.mast,footer,.row,.legend,.tabs,.nav,.ctrl,.seg,.rail{display:flex;align-items:center}.mast,footer,.row,.rail{justify-content:space-between;gap:12px}
+.mast{padding:26px 0 12px;border-bottom:1.5px solid var(--ink);font-size:13px;color:#52564f}.mast b{font:bold 21px var(--serif);color:var(--red);margin-right:17px}.mast span{display:flex;align-items:center}
+.sub{font-size:14px;color:var(--muted);line-height:1.7}.tabs{border-bottom:1px solid #86867d;gap:34px;margin-top:18px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0}
+.tabs button{padding:9px 0 11px;color:var(--muted);font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{border-color:var(--red);color:var(--red);font-weight:700}button:hover,summary:hover{color:var(--red)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+main{padding:26px 0 16px}.lead{font:500 20px/1.8 var(--serif);margin:0 0 19px;max-width:1000px}.lead b,.accent{color:var(--red)}
+.pair{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(295px,1fr);gap:38px;align-items:start}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:36px}.half>*,.pair>*,section{min-width:0}
+.panel{border-top:1px solid var(--rule);margin-top:29px;padding-top:23px}
+.rail{align-items:baseline;flex-wrap:wrap}.rail>h2{margin-bottom:0}.chartHeader{padding-bottom:11px}
+.side{border-left:1px solid var(--rule);padding:0 0 0 30px}.legend{gap:22px;flex-wrap:wrap;color:#4d504b;font-size:13px;margin-top:5px}
+.legend i{display:inline-block;vertical-align:middle;width:24px;border-top:2.5px solid var(--red);margin-right:7px}
+.legend i.gray{border-top:2.5px dashed var(--blue)}
+.chart{display:block;width:100%;overflow:visible}.chart text{fill:#696c68;font:12px Arial,"Microsoft YaHei"}.chart .monthTick{cursor:pointer}
+.seg{gap:0;border:1px solid #bdbcb3;border-radius:3px;overflow:hidden}.seg button{padding:5px 14px;background:transparent;color:#4a504c;font-size:13px;line-height:1.65}
+.seg button[aria-pressed=true],button.primary{background:#30352f;color:#fff}
+.seg button:focus-visible{outline-offset:-3px;outline-color:#b88766}
+.sidenote{color:#484d46;font-size:14px;line-height:1.85}
+.flow{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{white-space:nowrap;text-align:right;padding:9px 13px;line-height:1.55;border-bottom:1px solid #e0dfd8;font-weight:400}
+th{font-size:13px;color:#575e58;border-bottom-color:#aaa99f}td:first-child,th:first-child{text-align:left;padding-left:8px}
+tr.hi td{background:var(--warm);color:#88341f;font-weight:600}tbody tr:hover td{background:#f1f1e9}
+.minor,footer,.caption,small{font-size:13px;line-height:1.76;color:#63665f}.minor{margin-top:10px}
+.caption{margin-top:8px}.side .minor{font-size:12.5px}.side table{font-size:14px}.side td,.side th{padding:10px 5px}
+.ctrl{gap:10px 14px;flex-wrap:wrap;margin:12px 0 17px}.ctrl label{font-size:14px;color:#444943}
+select,button.primary{padding:7px 12px;border:1px solid #a6a89d;border-radius:3px;font-size:14px;max-width:100%}select{background:var(--paper)}
+button.primary{border-color:#30352f}button.primary:hover{background:#4b5149}.textlink,a{color:var(--red);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.textlink{font-size:14px}
+.details{margin-top:17px}.details summary{padding:6px 0;cursor:pointer;color:#5b5148;font-size:14px}.details[open] summary{margin-bottom:12px}
+.plan{margin-top:9px}.plan p{margin:7px 0 10px}.plan dl{margin:0;display:grid;grid-template-columns:1fr 1fr;row-gap:9px}
+.plan dt{color:var(--muted);font-size:13px}.plan dd{margin:0;font:600 21px var(--serif);text-align:right}
+.traceScore{color:var(--red);font:600 26px/1.6 var(--serif);margin:12px 0}.traceNote{max-width:52ch}
+#observed,.note{border-left:2px solid #a3452e;padding-left:16px;margin:16px 0 8px;line-height:1.85;font-size:14px}
+.green{color:#405c4c}.amber{color:#865717}.red{color:#992c1d;font-weight:600}
+.barline{display:grid;grid-template-columns:minmax(105px,1.05fr) 1.7fr 56px;align-items:center;gap:9px;font-size:13px;margin:13px 0}
+.track{height:8px;background:#e8e6dd}.track i{background:var(--blue);display:block;height:100%}.barline b{text-align:right;font-weight:500}
+code{font:13px/1.7 Consolas,monospace;background:#efece4;display:inline-block;padding:5px 11px;max-width:100%;overflow-wrap:anywhere}
+footer{margin-top:28px;padding:14px 0 36px;border-top:1px solid #86867d;flex-wrap:wrap}footer a{white-space:nowrap}
+[hidden]{display:none!important}.tight{max-width:850px}.narrative p+p{margin-top:9px}
+#monthReadout{min-height:56px;margin:12px 0 3px}#pickMonth{font-size:13px;padding:4px 6px}.sumtext{font:500 17px/1.8 var(--serif);margin:13px 0}
+#chartBox{margin-top:7px}.shallow{margin-top:14px}
+@media(max-width:970px){.pair,.half{grid-template-columns:1fr;gap:24px}.side{border-left:0;border-top:1px solid var(--rule);padding:20px 0 0}.wrap{width:92%}#monthReadout{min-height:0}.side .row{justify-content:flex-start}.tabs{gap:27px}}
+@media(max-width:600px){
+.wrap{width:calc(100% - 32px)}.mast{padding-top:16px;font-size:11.5px}.mast b{font-size:17px;margin-right:10px}
+h1{font-size:clamp(21px,6vw,27px);margin-top:18px;letter-spacing:0}h2{font-size:19px}.sub{font-size:12.5px}
+.tabs{gap:0;justify-content:space-between;margin-top:9px}.tabs button{font-size:clamp(10.8px,3.04vw,13px);padding:9px 0}
+main{padding-top:16px}.lead{font-size:16px;line-height:1.75;margin-bottom:15px}.pair,.half{gap:16px}
+.rail{gap:8px}.seg button{font-size:12px;padding:4px 9px}.legend,.minor,small,footer,.caption{font-size:12px}
+.panel{margin-top:21px;padding-top:18px}.ctrl{gap:8px}.ctrl label{font-size:13px}
+td,th{font-size:12px;padding:8px 7px}.side td,.side th{font-size:13px}
+.flow table.wide tr>:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 #dfddd6}
+.flow table.wide tr.hi>:first-child{background:var(--warm)}.chart text{font-size:11px}
+.summary th,.summary td{padding:8px 4px;font-size:12px}.summary tr>:nth-child(4){display:none}.summary tr>:first-child{white-space:normal}
+} 
+/* Keep Latin digits level with the Chinese text, including after font shorthands. */
+header b,h1,h2,h3,.lede,.lede b,.lead,.lead b,.sumtext,.sumtext b,.traceScore,.plan dd{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1,"onum" 0}
+</style></head>
+<body>
+<header class="wrap"><div class="mast"><span><b>SBA 7(a)</b>小企业贷款研究</span><span>数据截至 2026.09.30</span></div>
+<h1>企业贷款月末复核的两种排序</h1>
+<p class="sub" id="headlines"></p>
+<nav class="tabs" aria-label="研究内容" role="tablist">
+<button data-tab="brief" aria-selected="true">回测结果</button><button data-tab="capacity">名额试算</button><button data-tab="monitor">跨期监测</button><button data-tab="trace">单笔复算</button><button data-tab="source">数据与方法</button>
+</nav></header>
+<main class="wrap">
+<section id="brief">
+<p class="lead" id="lead"></p>
+<div class="pair">
+<figure><div class="rail chartHeader"><h2>按放款月比较</h2>
+<div class="seg" aria-label="切换比较指标"><button id="showAmount" aria-pressed="true">金额覆盖率</button><button id="showCount" aria-pressed="false">笔数召回率</button></div></div>
+<div class="legend"><span><i class="gray"></i>只看概率 p</span><span><i></i>计入金额 p² × A</span></div>
+<div id="chartBox"></div><figcaption class="caption" id="chartText"></figcaption></figure>
+<aside class="side"><div class="row"><h3 style="margin:0">当月明细</h3><select aria-label="查看放款月" id="pickMonth"></select></div>
+<p id="monthReadout" class="sidenote"></p><div id="monthTable"></div><p class="minor" id="monthDiff"></p>
+<button class="textlink shallow" id="jumpMonth">查看这个月的入选边界</button></aside></div>
+<div class="panel"><div class="rail"><h2>两份名单的全年结果</h2><span class="minor" style="margin:0">金额单位为万美元</span></div>
+<div id="outcome" class="summary shallow"></div>
+<p class="minor" id="basis"></p>
+<details class="details"><summary>按月重抽样的 95% 区间</summary><div id="contrast"></div></details></div>
+<div class="panel"><h2 id="changesHeading"></h2><p id="swapNote" class="tight"></p><div id="bandDiff" class="shallow"></div><p id="blindspot" class="shallow"></p>
+<button class="textlink shallow" id="explore">给大额贷款预留名额，重新算一次</button>
+<details class="details"><summary>另一个对照组 · 只按获批金额从大到小排</summary><div id="migration"></div></details></div>
+</section>
+<section id="capacity" hidden>
+<h2>复核比例和排序方法</h2>
+<p class="tight">每月的名额向下取整，余数不带到下个月。随机抽查显示的是期望值，所以笔数会有小数。</p>
+<div class="ctrl"><label for="quota">每月复核</label><select id="quota"><option value="0.05">5%</option><option value="0.1">10%</option><option value="0.15">15%</option><option value="0.2">20%</option></select>
+<label for="method">排序依据</label><select id="method"></select><button class="textlink" id="reset">恢复原方案</button></div>
+<div id="calc" class="sumtext" aria-live="polite"></div>
+<div class="half panel"><div><h3>同一比例下比较排序方法</h3><div id="options"></div><p class="minor">均值按笔数召回率和金额覆盖率各一半计算。</p></div><div><h3>同一排法下增加名额</h3><div id="marginal"></div><p class="note" id="trade"></p></div></div>
+<div class="panel" id="reservePanel"><h2>给超过 35 万美元的贷款留多少名额</h2>
+<p class="tight">这是看过测试结果后补做的试算。这里固定用 p² × A 排序，每月仍只复核 10%，不跟随上面的选择。先在大额贷款里按分数选够预留笔数，再从所有剩余贷款里依次补齐。</p>
+<div class="ctrl"><label for="reserve">占复核名额的比例</label><select id="reserve"><option value="0">0%（不预留）</option><option value="0.05" selected>5%</option><option value="0.1">10%</option><option value="0.2">20%</option></select></div>
+<div id="reserveResult" aria-live="polite"></div><p class="note" id="reserveCost"></p></div>
+</section>
+<section id="monitor" hidden>
+<h2>各月预测与实际核销</h2>
+<div class="ctrl"><label for="algorithm">模型</label><select id="algorithm"><option value="tree">梯度提升树</option><option value="lr">逻辑回归</option></select>
+<label for="asof">观察日期</label><select id="asof"><option value="observed">2026-09-30</option><option value="before">2024-06-30</option></select></div>
+<p id="watchIntro" class="sidenote"></p>
+<div id="watch" class="shallow"></div><p class="minor">PSI 衡量分数分布与 2021 年上半年的差异，0.10 起关注，0.25 起排查。实际核销笔数除以预测笔数得到 O/E。预测至少 10 笔时，O/E 高于 1.30 标为低估，低于 0.70 标为高估。阈值是本次分析的设定。</p>
+<div class="panel" id="diagnose"><div class="rail"><h2>按获批额拆分提升树的预测偏差</h2><div class="ctrl" style="margin:0"><label for="gapMonth">放款月</label><select id="gapMonth"></select></div></div><div id="gapDetail" class="shallow"></div><p id="gapText" class="note"></p></div>
+<div class="panel" id="guaranteeBlock"><h2>担保比例的变化</h2><div id="guarantees"></div><p class="minor">两列占比分别以各时期的全部贷款为分母。担保比例超过或等于 90% 的贷款在测试期已很少。遇到分布变化，先查项目编码和报送口径，再看同类贷款的核销表现。</p></div>
+</section>
+<section id="trace" hidden>
+<h2>从当月最后一个名额看起</h2>
+<div class="ctrl"><label for="month">首次放款月</label><select id="month"></select><label for="position">查看位置</label><select id="position"><option value="0">第一名</option><option value="1" selected>最后一个名额</option><option value="2">第一笔落选贷款</option></select></div>
+<div class="half panel"><div id="example"></div><div><h3>这笔贷款的排序分数</h3><div id="traceCalc"></div><p class="minor">按 p² × A 从高到低排，同分时按匿名编号升序。这里的分数只用于确定名次，不能当成预期损失。</p>
+<button id="reveal" class="primary shallow">查看后续核销结果</button><p id="observed" class="note" hidden></p></div></div>
+<div class="panel"><h3>用 SQL 核对名次</h3><p class="tight">在项目目录运行下面的命令。SQLite 先用窗口函数排名，加上 <code>--outcomes</code> 才会关联核销结果。</p><p class="shallow" id="command"></p></div>
+</section>
+<section id="source" hidden>
+<div class="pair"><div><h2>样本和时间窗口</h2><div id="windows"></div><p class="minor">同一家企业可能有多笔贷款。按首次放款月末入组，剔除当时已经结清或核销的贷款。每个阶段结束后，等最后一批贷款走满 730 天再进入下一阶段。</p></div>
+<aside class="side narrative"><h3>为什么没用合同期限</h3><p id="termReview"></p><p>公开档案只保留一个版本，无法判断期限有没有在贷后改过。为避免把后来的变化带进模型，我删掉了这个字段。</p></aside></div>
+<div class="panel"><h2>两个模型的测试表现</h2><div id="metrics"></div><p id="modelNote" class="minor"></p>
+<div class="ctrl"><label for="modelStudy">查看模型</label><select id="modelStudy"><option value="tree">梯度提升树</option><option value="lr">逻辑回归</option></select></div>
+<div class="half"><div><h3>逐列打乱后，AUC 下降了多少</h3><div id="importance"></div><p class="minor">在策略选择期计算，列出降幅最大的五项。相关特征可能分摊影响。</p></div><div><h3>换一种利率口径</h3><div id="rate"></div><p class="minor">主模型用同一放款月内的利率分位，需要等整月数据齐了再计算。</p></div></div></div>
+<div class="panel half"><div><h2>选择期的七种排法</h2><div id="selection"></div></div><div class="narrative"><h3>为什么比较 p 和 p² × A</h3><p>p 是校准后的 730 天核销概率，A 是原获批金额。p² × A 与 p × √A 的排序相同，获批额翻四倍才抵得上概率翻一倍。这样既考虑贷款大小，也能保留对高概率贷款的偏好。</p><p>我在 2021 年上半年把两项覆盖率的均值作为选择标准，之后固定公式和每月 10% 的复核比例。那半年只有 47 笔核销，换一个时期，排在第一的公式也可能变。</p><p id="missing" class="minor"></p></div></div>
+<div class="panel narrative"><h2>数据能说明什么</h2><p id="tradeGroup"></p><p>观察期内没查到核销，不代表贷款已还清。公开档案也没有拒件表现、人工复核记录和干预成本，不能据此估计调整审批规则的收益。</p></div>
+</section>
+<footer><span>美国小企业管理局已放款贷款。金额均为美元，核销金额按档案记录的毛额计算。</span><a href="https://data.sba.gov/dataset/7a-504-foia" target="_blank" rel="noopener">SBA 7(a) 数据来源 ↗</a></footer>
+</main>
+<script id="dataset" type="application/json">__REVIEW_DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('dataset').textContent);
+const P=D.policy, M=D.model, L=D.labels, A=D.audit, method=P.selected_method;
+const C=P.test[method], B=P.test.amount, $=id=>document.getElementById(id);
+const num=(x,d=0)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=1)=>x==null?'待成熟':num(100*x,d)+'%';
+const usd=x=>'$'+num(x), pp=(x,d=1)=>(x>0?'+':'')+num(x*100,d), money=x=>num(x/10000,2)+' 万';
+function table(header, rows, which=-1) {
+  let body=rows.map((row,i)=>'<tr class="'+(i===which?'hi':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+  return '<div class="flow"><table class="'+(header.length>=5?'wide':'')+'"><thead><tr>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+
+function addOptions(el, options){options.forEach(([key,label])=>el.add(new Option(label,key)))}
+const tabs=Array.from(document.querySelectorAll('[data-tab]'));
+function openTab(id,focus=false){
+  tabs.forEach(btn=>{
+    const selected=btn.dataset.tab===id;
+    btn.setAttribute('aria-selected',String(selected));btn.tabIndex=selected?0:-1;
+    $(btn.dataset.tab).hidden=!selected;
+    if(selected&&focus)btn.focus();
+  });
+  if(id==='brief')renderChart();
+  if(window.scrollY>document.querySelector('.tabs').offsetTop)document.querySelector('.tabs').scrollIntoView({block:'start'});
+}
+tabs.forEach((b,i)=>{
+  b.setAttribute('role','tab');b.setAttribute('aria-controls',b.dataset.tab);
+  b.id='tab-'+b.dataset.tab;$(b.dataset.tab).setAttribute('role','tabpanel');$(b.dataset.tab).setAttribute('aria-labelledby',b.id);
+  b.onclick=()=>openTab(b.dataset.tab);
+  b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+    e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length;
+    openTab(tabs[n].dataset.tab,true);
+  }};
+});
+const tree=P.test.tree, mnames={lr:'逻辑回归',tree:'梯度提升树'}, overlap=D.overlap;
+const ordered=A.monthly.map(r=>({month:r.month,mixed:P.monthly.find(t=>t.method===method&&t.month===r.month),prob:P.monthly.find(t=>t.method==='tree'&&t.month===r.month)}));
+const monthOpts=ordered.map(m=>[m.month,m.month]);
+addOptions($('pickMonth'),monthOpts);$('pickMonth').value='2024-06';
+$('headlines').textContent='2023 年 7 月至 2024 年 6 月首次放款的 '+num(C.n)+' 笔贷款，每月抽取 10%，全年共 '+num(C.reviewed)+' 个复核名额。';
+$('lead').innerHTML='把获批额也算进排序后，名单内的核销从 <b>'+num(tree.hits)+' 笔减到 '+num(C.hits)+' 笔</b>，毛核销额却<b>多了 '+money(C.captured_usd-tree.captured_usd)+'美元</b>。';
+$('outcome').innerHTML=table(['排序依据','核销笔数','笔数召回率','毛核销额','金额覆盖率'],[tree,C].map((q,i)=>[i?'计入金额 p² × A':'只看概率 p',num(q.hits),pct(q.event_recall,2),num(q.captured_usd/10000,2),pct(q.amount_recall,2)]),1);
+$('basis').textContent='p 是提升树给出的、经校准的核销概率，A 是原获批金额。首次放款月末后 730 天内，共有 '+num(C.events)+' 笔核销，毛核销额 '+money(C.amount_usd)+'美元。两项覆盖率分别用这两个数作分母。';
+const ci=P.paired_vs_tree;
+$('contrast').innerHTML=table(['计入金额减去只看概率','差值（百分点）','95% 区间（百分点）'],[['笔数召回率',ci.event_recall],['金额覆盖率',ci.amount_recall]].map(([t,c])=>[t,pp(c.estimate,2),'['+pp(c.lo95,2)+', '+pp(c.hi95,2)+']']))+'<p class="minor">12 个月配对抽取 5,000 次，每次用合计笔数和金额重算覆盖率。相邻月份可能受同一经济环境影响，区间只反映月份构成的不确定性。</p>';
+let metric='amount_recall';
+function renderChart(){
+  const el=$('chartBox');if(!el.clientWidth)return;
+  const isAmt=metric==='amount_recall', w=Math.round(el.clientWidth), narrow=w<510, h=narrow?206:249;
+  const l=narrow?33:42, r=w-(narrow?14:23), t=15, bottom=h-34;
+  const x=i=>l+i*(r-l)/11, y=v=>bottom-v*(bottom-t)/.5;
+  const id=$('pickMonth').selectedIndex;
+  let s='<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="逐月'+(isAmt?'毛核销金额覆盖率':'核销笔数召回率')+'，下方可选取具体月份">';
+  for(let i=0;i<=5;i++){
+    const v=i/10;
+    s+='<path d="M'+l+' '+y(v)+'H'+r+'" stroke="'+(i?'#e0dfd7':'#b1b2a8')+'"/><text x="'+(l-7)+'" y="'+(y(v)+4)+'" text-anchor="end">'+pct(v,0)+'</text>';
+  }
+  s+='<path d="M'+x(id)+' '+t+'V'+bottom+'" stroke="#aea79e" stroke-dasharray="3 4"/>';
+  ordered.forEach((v,i)=>{
+    if(!narrow||[0,3,6,9,11].includes(i)){
+      const lab=i===0?'23.07':i===6?'24.01':v.month.slice(5);
+      s+='<text x="'+x(i)+'" y="'+(bottom+23)+'" text-anchor="middle">'+lab+'</text>';
+    }
+  });
+  for(const [key,color] of [['prob','#546b7c'],['mixed','#a03e26']]){
+    const coords=ordered.map((v,i)=>[x(i),y(v[key][metric])]);
+    s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" '+(key==='prob'?'stroke-dasharray="6 4"':'')+' points="'+coords.map(a=>a.join(',')).join(' ')+'"/>';
+    coords.forEach(([u,v],i)=>{s+='<circle cx="'+u+'" cy="'+v+'" r="'+(i===id?5.2:3.3)+'" stroke="#fdfcf8" stroke-width="1.2" fill="'+color+'"/>'});
+  }
+  ordered.forEach((v,i)=>{const dx=(r-l)/22;s+='<rect class="monthTick" data-month="'+v.month+'" x="'+Math.max(0,x(i)-dx)+'" width="'+(2*dx)+'" y="0" height="'+h+'" fill="transparent"><title>'+v.month+'　只看概率 '+pct(v.prob[metric],2)+'　计入金额 '+pct(v.mixed[metric],2)+'</title></rect>'});
+  el.innerHTML=s+'</svg>';
+  const wins=ordered.filter(v=>v.mixed[metric]>v.prob[metric]).length,tie=ordered.filter(v=>v.mixed[metric]===v.prob[metric]).length;
+  $('chartText').textContent=(isAmt?'计入金额后，'+wins+' 个月的金额覆盖率都更高。':'计入金额后，笔数召回率有 '+wins+' 个月更高、'+tie+' 个月持平、'+(12-wins-tie)+' 个月更低。')+'选取图中月份可查看当月明细。';
+  $('showAmount').setAttribute('aria-pressed',String(isAmt));$('showCount').setAttribute('aria-pressed',String(!isAmt));
+  const {mixed:a,prob:b}=ordered[id];
+  $('monthReadout').textContent='当月 '+num(a.n)+' 笔贷款中选 '+num(a.reviewed)+' 笔。后来有 '+a.events+' 笔核销，合计 '+money(a.amount_usd)+'美元。';
+  $('monthTable').innerHTML=table(['','只看概率','计入金额'],[['核销笔数',b.hits,a.hits],['笔数召回率',pct(b.event_recall,2),pct(a.event_recall,2)],['核销额（万）',num(b.captured_usd/10000,2),num(a.captured_usd/10000,2)],['金额覆盖率',pct(b.amount_recall,2),pct(a.amount_recall,2)]],isAmt?3:1);
+  $('monthDiff').textContent='计入金额后，'+(a.hits===b.hits?'核销笔数相同':(a.hits>b.hits?'多':'少')+'覆盖 '+Math.abs(a.hits-b.hits)+' 笔核销')+'，覆盖额增加 '+money(a.captured_usd-b.captured_usd)+'美元。';
+}
+$('chartBox').onclick=e=>{const b=e.target.closest('[data-month]');if(b){$('pickMonth').value=b.dataset.month;renderChart()}};
+$('pickMonth').onchange=renderChart;
+$('showCount').onclick=()=>{metric='event_recall';renderChart()};
+$('showAmount').onclick=()=>{metric='amount_recall';renderChart()};
+window.addEventListener('resize',renderChart);
+$('jumpMonth').onclick=()=>{$('month').value=$('pickMonth').value;$('position').value='1';trace();openTab('trace',true)};
+const sizeNames={small:'5 万及以下',middle:'超过 5 万至 35 万',large:'超过 35 万'};
+$('changesHeading').textContent='换掉的 '+num(overlap.enter.n)+' 个名额';
+$('swapNote').textContent='两份名单重合 '+num(overlap.both.n)+' 笔。换出去的贷款中有 '+overlap.leave.events+' 笔核销，换进来的有 '+overlap.enter.events+' 笔。把差异按原获批额分开，增加的覆盖额全部来自中间档。';
+$('bandDiff').innerHTML=table(['原获批额（美元）','入选笔数变化','核销笔数变化','毛核销额变化（万美元）'],Object.entries(sizeNames).map(([k,v])=>{const {mixed:a,probability:b}=D.by_size[k];const diff=a.amount-b.amount;return [v,num(b.n)+' → '+num(a.n),b.events+' → '+a.events,(diff>0?'+':'')+num(diff/10000,2)]}),1);
+const large=P.size_segments.find(q=>q.amount_band==='above_350k'&&q.queue==='selected');
+$('blindspot').textContent='超过 35 万美元这一档有 '+num(large.n)+' 笔贷款。计入金额后，入选数从 '+D.by_size.large.probability.n+' 笔增加到 '+large.reviewed+' 笔，但两份名单都漏掉了这一档的全部 '+large.events+' 笔核销，合计 '+money(large.amount_usd)+'美元。我会保留大额贷款的单独检查。';
+$('explore').onclick=()=>{openTab('capacity');$('reserve').focus();$('reservePanel').scrollIntoView({block:'center'})};
+const membership={both:'两份名单都有',new_only:'仅 p² × A 入选',size_only:'仅按获批额入选',neither:'两份都未入选'};
+$('migration').innerHTML=table(['与大额优先对照','贷款笔数','核销笔数','组内核销率','毛核销额（万美元）'],A.moves.map(z=>[membership[z.movement],num(z.loans),num(z.events),pct(z.events/z.loans,2),num(z.recorded_usd/10000,2)]));
+const windows={train:'模型训练',calibration:'概率校准',selection:'策略选择',test:'最终测试'};
+$('windows').innerHTML=table(['用途','首次放款月','贷款笔数','核销率'],Object.keys(windows).map(k=>{const q=M.metrics[k].lr;return [windows[k],M.window_months_inclusive[k].join(' 至 '),num(q.n),pct(q.event_rate,2)]}));
+const term=D.source.term_audit.event, unknown=A.unknown_sensitivity;
+const tg=A.trade_program;
+$('tradeGroup').textContent='按办理流程名称识别出 International Trade、EWCP 和 Export Express 三类贸易项目。测试集里这三类共 '+num(tg.n)+' 笔，仅出现 '+tg.events+' 笔核销，无法稳定评估跨境商户风险。项目包里的跨境商户演练使用独立生成的模拟数据。';
+const bands={below_75:'低于 75%', '75_to_below_85':'75% 至不足 85%', '85_to_below_90':'85% 至不足 90%', '90_or_higher':'90% 及以上'};
+$('guarantees').innerHTML=table(['担保金额 / 获批额','选择期占比','测试期占比','测试期核销笔数','测试期核销率'],Object.entries(bands).map(([k,v])=>{const [x,y]=['selection','test'].map(w=>M.guarantee_mix.find(g=>g.split===w&&g.band===k));return [v,pct(x.share,2),pct(y.share,2),num(y.events),pct(y.event_rate,2)]}),3);
+$('termReview').textContent='在训练期有有效期限记录的贷款里，730 天内核销的那一组只有 '+pct(term['1'].whole_year_rate,2)+' 的合同期限恰好是整年。没有核销记录的那一组，这个比例是 '+pct(term['0'].whole_year_rate,2)+'。';
+$('missing').textContent='把 '+unknown.restored+' 笔结果时序不明的贷款放回名单重排后，按未知标签的极端情况估算，笔数召回率在 '+pct(unknown.recall_low,2)+' 与 '+pct(unknown.recall_high,2)+' 之间。';
+function rowsForBoard(board,selected,development=false){
+  const methods=Object.keys(L).filter(k=>board[k]&&(!development||k!=='random')).sort((a,b)=>board[b].objective-board[a].objective);
+  return table(['排序方法','笔数召回率','金额覆盖率','均值'],methods.map(k=>[L[k],pct(board[k].event_recall,2),pct(board[k].amount_recall,2),pct(board[k].objective,2)]),methods.indexOf(selected));
+}
+function reserveView(){
+  const q=D.reserve.scenarios.find(s=>s.reserve_rate===Number($('reserve').value));
+  $('reserveResult').innerHTML=table(['总名额','大额入选','换入笔数','大额核销命中','全体核销命中','金额覆盖率'],[[num(q.reviewed),num(q.large_reviewed),num(q.swapped_in),q.large_hits+' / '+q.large_events,q.hits,pct(q.amount_recall,2)]],0);
+  $('reserveCost').textContent=q.reserve_rate===0?'维持原排序，超过 35 万美元的贷款入选 '+q.large_reviewed+' 笔，全部 '+q.large_events+' 笔核销都在名单外。':'相较不预留的名单，新增 '+q.added_hits+' 笔核销，挤出 '+q.lost_hits+' 笔。名单内的毛核销额'+(q.net_captured_usd>0?'增加 ':'减少 ')+money(Math.abs(q.net_captured_usd))+'美元。'+(q.reserve_rate===.05?'这次增加只靠换进来的那一笔核销，换一批贷款未必还能看到这个结果。':'预留比例还需要新批次验证。');
+}
+$('reserve').onchange=reserveView;reserveView();
+addOptions($('method'),Object.entries(L));
+$('selection').innerHTML=rowsForBoard(P.selection,method,true);
+function trial(){
+  const k=$('method').value, level=Number($('quota').value);
+  const board=Object.fromEntries(P.sensitivity.filter(r=>r.capacity_rate===level).map(q=>[q.method,q]));
+  const row=board[k], series=P.sensitivity.filter(q=>q.method===k);
+  $('calc').innerHTML='复核 <b>'+num(row.reviewed)+'</b> 笔，'+(k==='random'?'预计':'')+'覆盖 <b>'+num(row.hits,k==='random'?1:0)+'</b> 笔核销，合计 <b>'+money(row.captured_usd)+'美元</b>。名单核销率为 '+pct(row.precision,2)+'，是全体的 '+num(row.lift,2)+' 倍。';
+  $('options').innerHTML=rowsForBoard(board,k);
+  $('marginal').innerHTML=table(['容量','复核名额','覆盖事件','金额覆盖率'],series.map(q=>[pct(q.capacity_rate,0),num(q.reviewed),num(q.hits,k==='random'?1:0),pct(q.amount_recall)]),series.indexOf(row));
+  let j=series.indexOf(row), a=series[Math.max(0,j-1)], b=j?row:series[1];
+  $('trade').textContent='从 '+pct(a.capacity_rate,0)+' 到 '+pct(b.capacity_rate,0)+'，多复核 '+num(b.reviewed-a.reviewed)+' 笔，增加覆盖 '+num(b.hits-a.hits,k==='random'?1:0)+' 笔核销记录。新增名额对应的核销率为 '+pct((b.hits-a.hits)/(b.reviewed-a.reviewed),2)+'。';
+}
+function reset(){$('quota').value='0.1';$('method').value=method;trial()}
+$('method').onchange=trial;$('quota').onchange=trial;$('reset').onclick=reset;reset();
+$('metrics').innerHTML=table(['最终测试','ROC-AUC','AP','KS','平均预测率','实际核销率','O/E','Brier'],['lr','tree'].map(k=>{let q=M.metrics.test[k];return [mnames[k],num(q.auc,4),pct(q.ap,2),num(q.ks,3),pct(q.mean_pd,2),pct(q.event_rate,2),num(q.oe,2),num(q.brier,5)]}));
+const featureLabel={f_log_gross:'获批额度（对数）',f_guarantee_share:'担保占比',f_approval_lag_days:'审批至首放间隔',f_rate_rank:'同月利率分位',c_sector:'行业',c_program:'办理项目',c_rate_type:'利率类型',c_revolver:'循环额度',c_business_type:'企业类型',c_age:'企业经营年限'};
+const rateLabel={monthly_rank:'同月分位',absolute_rate:'绝对利率',without_rate:'剔除利率'};
+addOptions($('gapMonth'),A.monthly.map(x=>[x.month,x.month]));$('gapMonth').value='2023-08';
+function drill(){
+  $('diagnose').hidden=$('algorithm').value!=='tree';
+  const labels={up_to_50k:'不超过 5 万美元','50k_to_350k':'超过 5 万至 35 万美元',above_350k:'超过 35 万美元'};
+  const month=$('gapMonth').value;
+  if($('asof').value==='before'){
+    $('gapDetail').innerHTML='';$('gapText').textContent='观察期未满 730 天，暂不展示实际核销笔数和预测偏差。';return;
+  }
+  const group=D.gaps.filter(x=>x.month===month).sort((a,b)=>Math.abs(b.gap)-Math.abs(a.gap));
+  const sum=key=>group.reduce((a,v)=>a+v[key],0);
+  $('gapDetail').innerHTML=table(['原获批额','贷款笔数','实际核销','预测核销','实际 − 预测','O/E'],group.map(x=>[labels[x.band],num(x.loans),x.actual,num(x.expected,2),num(x.gap,2),num(x.oe,2)]),0);
+  const top=group[0];
+  $('gapText').textContent=month+' 批次实际核销 '+sum('actual')+' 笔，预测 '+num(sum('expected'),2)+' 笔。'+(month==='2023-08'?'大额档的 O/E 最高，但模型只预测了约 2 笔。中间档多出 6.89 笔，约占全部低估笔数的 51%。我会先核对这一档的核销报送日期，再检查担保比例有没有变。':'按笔数看，偏差最大的是'+labels[top.band]+'这一档。实际比预测'+(top.gap>=0?'多 ':'少 ')+num(Math.abs(top.gap),2)+' 笔。');
+}
+$('gapMonth').onchange=drill;
+function watch(){
+  drill();
+  let k=$('algorithm').value,d=($('asof').value==='before'?D.prior:M.monthly).filter(q=>q.model===k);
+  const state={GREEN:'正常',PENDING:'—',UNDERPREDICT:'低估',OVERPREDICT:'高估',LOW_N:'样本少'};
+  $('watch').innerHTML=table(['放款批次','贷款笔数','分数 PSI','平均预测','实际核销率','O/E','校准检查','标签成熟日'],d.map(q=>[q.month,num(q.n),'<span class="tag '+q.psi_alert.toLowerCase()+'">'+num(q.psi,3)+'</span>',pct(q.mean_pd,2),pct(q.event_rate,2),q.oe==null?'—':num(q.oe,2),'<span class="'+(q.calibration_alert.includes('PREDICT')?'red':'')+'">'+state[q.calibration_alert]+'</span>',q.mature_on]));
+  const asof=$('asof').value==='before';
+  $('guaranteeBlock').hidden=asof;
+  const cases=d.filter(i=>i.calibration_alert==='UNDERPREDICT');
+  $('watchIntro').textContent=asof?'到 2024 年 6 月底，这 12 个批次都还没有走完 730 天。此时只能看预测和分数分布，实际核销率留空。':'按设定的排查线，'+mnames[k]+'在 '+cases.map(q=>q.month).join('、')+' 低估了核销笔数。单月越线只提示需要复查。';
+}
+function study(){
+  const k=$('modelStudy').value;
+  const items=M.importance.filter(x=>x.model===k).slice(0,5);
+  $('importance').innerHTML=items.map(x=>'<div class="barline"><span>'+featureLabel[x.feature]+'</span><div class="track"><i style="width:'+Math.max(0,100*x.auc_drop/Math.max(.000001,items[0].auc_drop))+'%"></i></div><b>'+num(x.auc_drop,4)+'</b></div>').join('');
+  $('rate').innerHTML=table(['规格','AUC','AP','平均预测'],M.sensitivity.filter(x=>x.model===k).map(z=>[rateLabel[z.variant],num(z.auc,4),pct(z.ap,2),pct(z.mean_pd,2)]));
+}
+$('modelStudy').onchange=study;study();
+$('modelNote').textContent='提升树与逻辑回归的 AUC 差为 '+num(M.paired_auc.estimate,4)+'，配对 DeLong 的 95% 区间为 ['+num(M.paired_auc.lower95,4)+', '+num(M.paired_auc.upper95,4)+']。区间包含零，这批数据不足以证明提升树的排序更好。AP 为平均精确率，Brier 为预测概率的均方误差。';
+$('algorithm').onchange=watch;$('asof').onchange=watch;watch();
+addOptions($('month'),monthOpts);$('month').value='2024-06';let current;
+function trace(){
+  const r=current=A.examples.filter(r=>r.month===$('month').value)[Number($('position').value)];
+  $('observed').hidden=true;$('reveal').textContent='查看后续核销结果';
+  $('example').innerHTML=table(['贷款编号 '+r.row_id,'月末信息'],[['原获批金额',usd(r.gross_usd)],['提升树核销概率',pct(r.p_tree,4)],['逻辑回归核销概率',pct(r.p_lr,4)],['只按获批额排名',num(r.size_rank)],['计入金额后的排名 / 当月名额',num(r.queue_rank)+' / '+num(r.slots)],['复核名单',r.picked?'入选':'未进入复核']],5);
+  $('traceCalc').innerHTML='<div class="traceScore">'+num(r.priority_score,6)+'</div><p class="traceNote">用提升树的概率 '+pct(r.p_tree,6)+' 平方后乘以 '+num(r.gross_usd)+' 美元。'+(r.queue_rank===r.slots?'这笔恰好占用最后一个名额。':r.queue_rank===1?'这笔排在当月第一位。':'当月的名额刚好在上一笔用完。')+'</p>';
+  $('command').innerHTML='<code>python review.py --loan '+r.row_id+'</code>';
+}
+$('month').onchange=trace;$('position').onchange=trace;trace();
+$('reveal').onclick=()=>{let q=$('observed');q.hidden=!q.hidden;$('reveal').textContent=q.hidden?'查看后续核销结果':'收起结果';q.textContent=current.bad?'月末后 730 天内有核销记录，毛核销额为 $'+num(current.chargeoff_usd,2)+'。':'月末后 730 天内没有查到核销记录。更晚的核销不计入本次回测。'};
+openTab('brief');
+</script></body></html>
+

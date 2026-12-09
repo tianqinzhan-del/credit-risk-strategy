@@ -1,0 +1,146 @@
+{
+  "raw_rows": 949395,
+  "no_first_disbursement": 141474,
+  "outside_windows": 497280,
+  "in_windows": 310641,
+  "as_of": "2026-09-30",
+  "retained": 310511,
+  "splits": {
+    "calibration": {
+      "n": 53492,
+      "events": 490,
+      "event_rate": 0.009160248261422269,
+      "in_windows": 53535,
+      "exclusions": {
+        "bad_origination_dates": 2,
+        "charge_date_missing": 1,
+        "closed_at_month_end": 39,
+        "invalid_outcome_dates": 1
+      },
+      "retained_exempt": 11520,
+      "closed_exclusions_with_date_anomaly": 0,
+      "unknown_outcomes": 2,
+      "event_rate_bounds_including_unknown": [
+        0.009159905783826224,
+        0.009197293154372453
+      ],
+      "positive_amount_events": 490,
+      "missing_amount_events": 0,
+      "zero_amount_events": 0,
+      "chargeoffs_above_gross_approval": 24,
+      "chargeoff_usd": 37990857.99,
+      "missing_rate": 2
+    },
+    "selection": {
+      "n": 22477,
+      "events": 47,
+      "event_rate": 0.0020910263825243583,
+      "in_windows": 22490,
+      "exclusions": {
+        "bad_origination_dates": 1,
+        "charge_date_missing": 1,
+        "closed_at_month_end": 8,
+        "invalid_outcome_dates": 2,
+        "status_conflict": 1
+      },
+      "retained_exempt": 10039,
+      "closed_exclusions_with_date_anomaly": 2,
+      "unknown_outcomes": 4,
+      "event_rate_bounds_including_unknown": [
+        0.002090654330323384,
+        0.0022685823584360125
+      ],
+      "positive_amount_events": 47,
+      "missing_amount_events": 0,
+      "zero_amount_events": 0,
+      "chargeoffs_above_gross_approval": 2,
+      "chargeoff_usd": 2739452.5,
+      "missing_rate": 17
+    },
+    "test": {
+      "n": 54210,
+      "events": 532,
+      "event_rate": 0.009813687511529239,
+      "in_windows": 54234,
+      "exclusions": {
+        "bad_origination_dates": 7,
+        "charge_date_missing": 3,
+        "closed_at_month_end": 11,
+        "invalid_outcome_dates": 3
+      },
+      "retained_exempt": 45762,
+      "closed_exclusions_with_date_anomaly": 4,
+      "unknown_outcomes": 6,
+      "event_rate_bounds_including_unknown": [
+        0.009812601446067581,
+        0.009923269883429247
+      ],
+      "positive_amount_events": 532,
+      "missing_amount_events": 0,
+      "zero_amount_events": 0,
+      "chargeoffs_above_gross_approval": 22,
+      "chargeoff_usd": 46908116.15,
+      "missing_rate": 0
+    },
+    "train": {
+      "n": 180332,
+      "events": 1185,
+      "event_rate": 0.00657121309584544,
+      "in_windows": 180382,
+      "exclusions": {
+        "bad_origination_dates": 3,
+        "charge_date_missing": 2,
+        "closed_at_month_end": 45
+      },
+      "retained_exempt": 8005,
+      "closed_exclusions_with_date_anomaly": 0,
+      "unknown_outcomes": 2,
+      "event_rate_bounds_including_unknown": [
+        0.006571140217596238,
+        0.0065822307496090585
+      ],
+      "positive_amount_events": 1185,
+      "missing_amount_events": 0,
+      "zero_amount_events": 0,
+      "chargeoffs_above_gross_approval": 24,
+      "chargeoff_usd": 80641730.38,
+      "missing_rate": 0
+    }
+  },
+  "term_audit": {
+    "status": {
+      "CHGOFF": {
+        "n": 11753,
+        "valid_term_n": 11687,
+        "whole_year_n": 1062.0,
+        "whole_year_rate": 0.09087019765551467
+      },
+      "EXEMPT": {
+        "n": 8005,
+        "valid_term_n": 8002,
+        "whole_year_n": 6262.0,
+        "whole_year_rate": 0.7825543614096476
+      },
+      "PIF": {
+        "n": 160574,
+        "valid_term_n": 160543,
+        "whole_year_n": 139312.0,
+        "whole_year_rate": 0.8677550562777574
+      }
+    },
+    "event": {
+      "0": {
+        "n": 179147,
+        "valid_term_n": 179048,
+        "whole_year_n": 146550.0,
+        "whole_year_rate": 0.8184955989455341
+      },
+      "1": {
+        "n": 1185,
+        "valid_term_n": 1184,
+        "whole_year_n": 86.0,
+        "whole_year_rate": 0.07263513513513513
+      }
+    }
+  }
+}

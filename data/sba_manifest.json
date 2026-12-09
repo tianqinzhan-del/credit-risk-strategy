@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-09-30",
+  "catalog": "https://data.sba.gov/dataset/7a-504-foia",
+  "license_as_listed": "U.S. Government Works",
+  "sources": [
+    {
+      "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260930.csv",
+      "sha256": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+      "counts": {
+        "raw_rows": 545751,
+        "no_first_disbursement": 67051,
+        "outside_windows": 244376,
+        "in_windows": 234324
+      }
+    },
+    {
+      "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260930.csv",
+      "sha256": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6",
+      "counts": {
+        "raw_rows": 403644,
+        "no_first_disbursement": 74423,
+        "outside_windows": 252904,
+        "in_windows": 76317
+      }
+    }
+  ],
+  "dictionary_url": "https://data.sba.gov/sites/default/files/uploaded_resources/7a_504_foia_data_dictionary.xlsx",
+  "dictionary_sha256": "777ba97a6f92e325f79905610816cb59d41f1971cd964c54dc30ef02730a3941",
+  "shuffle_seed": 367941,
+  "rows": 310641,
+  "extract_sha256": "0251f3b72cdcf483130e41f1637f0397099f7fda153f222b854c4da4766af0dd"
+}

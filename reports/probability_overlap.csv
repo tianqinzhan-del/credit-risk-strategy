@@ -1,0 +1,11 @@
+movement,band,n,events,amount
+both,large,4,0,0.0
+both,middle,787,7,862992.72
+both,small,2404,104,2563795.66
+enter,large,17,0,0.0
+enter,middle,2203,54,7735082.43
+leave,middle,22,2,113511.39
+leave,small,2198,72,1682732.89
+neither,large,16210,13,9822347.08
+neither,middle,20258,142,20005325.31
+neither,small,10107,138,4122328.67

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.csv -text
+*.sqlite binary
+*.gz binary
+*.pdf binary
+*.png binary

@@ -1,0 +1,2 @@
+contrast,estimate,lower95,upper95,standard_error,events,non_events,method
+tree_minus_lr,0.0029312389640594287,-0.004027570457194695,0.009890048385313552,0.0035504782108979178,532,53678,"Paired DeLong normal interval, independent loans"
